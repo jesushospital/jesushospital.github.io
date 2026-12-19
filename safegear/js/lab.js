@@ -2,7 +2,7 @@ const records=new Map()
 const labName=id=>({emr:'전산 감염코션(혈액매개) 확인',guide:'검사실 안전지침 확인'})[id]||equipment.find(e=>e.id===id).name
 const buttons='<button onclick="labMenu()">미션 선택</button><button onclick="roles()">직종 선택으로</button>'
 function labMenu(){
- show('results',`<section><b>SAFETY GEAR　 /　임상병리사</b><h2>미션을 선택하세요</h2>${activeMissions.map((a,i)=>`<button class="mission" onclick="start(${i})"><b>0${i+1}</b><span>${a.title}<small>${a.place}</small></span>${records.has(a.id)?records.get(a.id).score+'점':'→'}</button>`).join('')}<div class="actions">${records.size===activeMissions.length?'<button class="primary" onclick="summary()">종합 결과</button>':''}<button onclick="roles()">← 직종 선택</button></div></section>`)
+ show('results',`<section><b>SAFETY GEAR　 /　임상병리사</b><h2>미션을 선택하세요</h2>${activeMissions.map((a,i)=>`<button class="mission" onclick="start(${i})"><b>0${i+1}</b><span>${a.title}<small>${a.place}</small></span>${records.has(a.id)?records.get(a.id).score+'점':'→'}</button>`).join('')}${records.size===activeMissions.length?'<button class="mission" onclick="summary()"><span>종합 결과 보기</span>→</button>':''}${areaDone()?finishButtons({menu:false}):'<div class="actions"><button onclick="roles()">← 직종 선택</button></div>'}</section>`)
 }
 function labGroups(fn){
  return [1,2,4,3,5].map(g=>{const items=inventory().filter(e=>e.g===g);return items.length?'<h4>'+groups[g]+'</h4>'+fn(items):''}).join('')
@@ -66,7 +66,7 @@ function labResult(){
  ${r.bulk?'<p>선택 근거 보완 · 5점 감점<br>'+r.review.choices[r.review.answer]+'</p>':''}${m.id==='L05'?'<p>기관 소독제 기준　'+localPolicy.product+' · 농도 '+localPolicy.concentration+' · 접촉 시간 '+localPolicy.contact+'</p>':''}
  ${m.note?'<p>'+m.note+'</p>':''}${m.combos.map(c=>'<p>'+c.title+' · '+(r.gaps.includes(c)?'보완 필요':'충족')+'<br>'+c.options.map(labels).join(' 또는 ')+'</p>').join('')}
  ${[...new Set([...m.checks,...r.required,...selected])].map(id=>`<p><b>${labName(id)} · ${!selected.has(id)?'누락':r.wrong.includes(id)?'부적절':r.extra.includes(id)?'불필요':r.required.includes(id)||m.checks.includes(id)?'완료':'허용'}</b><br>${m.feedback[id]}</p>`).join('')}
- <div class="actions"><button class="primary" onclick="${next<0?'summary()':'start('+next+')'}">${next<0?'종합 결과':'다음 미션'}</button><button onclick="start(${i})">다시 도전하기</button>${buttons}</div></section>`)
+ ${areaDone()?(next<0?'<button class="mission" onclick="summary()"><span>종합 결과 보기</span>→</button>':'')+finishButtons({next:next<0?'':`start(${next})`,retry:`start(${i})`}):`<div class="actions"><button class="primary" onclick="${next<0?'summary()':'start('+next+')'}">${next<0?'종합 결과':'다음 미션'}</button><button onclick="start(${i})">다시 도전하기</button>${buttons}</div>`}</section>`)
 }
 function guide(){
  popup('<b>검사실 안전지침 · 모의 문서</b><h2>원심분리기 사고</h2><p>즉시 열지 마세요. 접근을 제한하고 담당자에게 보고하세요. 실제 대응은 병원 내부 지침을 따릅니다.</p><p>개방 시점　'+localPolicy.opening+'<br>호흡기 보호구　'+localPolicy.respiratory+'<br>사고 대응 절차　'+localPolicy.response+'</p>',()=>{selected.add('guide');render()},'확인 완료')
@@ -81,5 +81,5 @@ function summary(){
  ${rows.map(({title,r},i)=>`<button class="mission" onclick="start(${i})"><span>0${i+1}　${title}<small>사전 확인 · ${!rows[i].checks.length?'해당 없음':r.checks.length?'미확인':'완료'}</small></span>${r.score}점</button>`).join('')}
  <div class="notice">필수 장비 누락　${equipmentMisses}회<br>보완 항목　${review.join(', ')||'없음'}</div>
  <h3>영역별 연습 점수</h3>${[...new Set(rows.map(a=>a.skill))].map(skill=>'<p>'+skill+'　'+mean(rows.filter(a=>a.skill===skill))+'점</p>').join('')}
- <div class="actions"><button class="primary" onclick="records.clear();start(0)">다시 도전하기</button>${buttons}</div></section>`)
+ ${finishButtons()}</section>`)
 }

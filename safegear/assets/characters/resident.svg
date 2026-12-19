@@ -16,7 +16,7 @@
 <path fill="#d7ebf5" stroke="#a1bed4" stroke-width="2" d="M114 147L83 189L105 196L90 212L150 291L210 212L195 196L217 189L186 147L150 269Z"/>
 <path fill="none" stroke="#abc5d9" stroke-width="3" d="M150 281V400M83 331H133V385H83ZM167 331H217V385H167Z"/>
 <g fill="#7897af"><circle cx="144" cy="298" r="4"/><circle cx="144" cy="339" r="4"/><circle cx="144" cy="380" r="4"/></g>
-<rect x="172" y="241" width="43" height="30" rx="5" fill="#0c637b"/><text x="193" y="262" font-family="Arial" font-size="17" text-anchor="middle" fill="white">MD</text>
+<g transform="translate(4 -6)"><g transform="rotate(-4 190 268)"><rect x="164" y="263" width="54" height="35" rx="4" fill="white" stroke="#7fa6bd" stroke-width="2"/><path stroke="#098baa" stroke-width="5" d="M191 257v11M170 280h13M176 274v12"/><path stroke="#7194af" stroke-width="3" d="M188 277h24M188 284h17"/></g></g>
 <ellipse cx="102" cy="99" rx="10" ry="14" fill="#ef9d86"/><ellipse cx="198" cy="99" rx="10" ry="14" fill="#ef9d86"/>
 <path fill="url(#s)" d="M100 65Q144 10 200 62L194 119L167 145Q150 153 133 145L106 119Z"/>
 <path fill="url(#h)" d="M100 147Q75 97 90 48Q103 3 153 6Q222 7 214 92L218 152L186 153Q200 124 192 77Q167 67 155 43Q143 72 107 79L114 151Z"/>

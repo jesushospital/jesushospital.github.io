@@ -11,7 +11,7 @@
 <path fill="#bc6059" opacity=".45" d="M127 130L174 126L175 149L142 179L125 155Z"/>
 <path fill="#075976" d="M108 151L161 210L150 225L94 161ZM189 150L138 210L150 226L205 160Z"/>
 <path fill="none" stroke="#adceff" stroke-width="3" d="M98 159L139 207M200 159L150 220"/>
-<path fill="#102445" d="M162 222H213V267L188 275L162 267Z"/><rect x="165" y="225" width="45" height="28" rx="4" fill="#f2ffff"/><text x="187" y="245" fill="#123455" font-family="Arial" text-anchor="middle" font-size="16" font-weight="bold">LAB</text><path stroke="#63d6d3" stroke-width="5" d="M186 220V231"/><path fill="url(#h)" d="M98 94L92 43L121 19L182 21L207 48L200 97Z"/>
+<g transform="rotate(-4 190 268)"><rect x="164" y="263" width="54" height="35" rx="4" fill="white"/><path stroke="#098baa" stroke-width="5" d="M191 257v11M170 280h13M176 274v12"/><path stroke="#7194af" stroke-width="3" d="M188 277h24M188 284h17"/></g><path fill="url(#h)" d="M98 94L92 43L121 19L182 21L207 48L200 97Z"/>
 <ellipse cx="102" cy="99" rx="10" ry="14" fill="#ef9d86"/><ellipse cx="198" cy="99" rx="10" ry="14" fill="#ef9d86"/>
 <path fill="url(#s)" d="M100 65Q144 10 200 62L194 119L167 145Q150 153 133 145L106 119Z"/>
 <path fill="url(#h)" d="M101 97L91 64L94 41L84 27L110 29L102 11L141 16L157 6Q219 9 207 62L199 98L186 54Q158 69 118 53L107 72Z"/>

@@ -6,5 +6,5 @@ const CONFIG={
  // Apps Script 웹 앱 주소를 따옴표 안에 붙여넣으세요. (끝이 /exec)
  appsScriptUrl:'https://script.google.com/macros/s/AKfycbwfoWt4rCh_xk5g9RvNTv2oo64YqfPAW9w_Ek4pPOy5JRdGdDMQ6XuVKhf7_IgKhULF/exec',
  // 직종별로 몇 개의 미션을 해야 완료로 저장할지 정합니다.
- needed:{'간호사':2,'임상병리사':3,'전공의':3}
+ needed:{'간호사':3,'임상병리사':3,'전공의':3}
 }

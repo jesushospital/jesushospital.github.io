@@ -1,5 +1,7 @@
 ﻿let m,selected
 let activeMissions=missions.filter(entry=>entry.role==='간호사')
+// 인물 그림을 바꾸면 ?v= 뒤 숫자를 올리세요. 브라우저가 예전 그림 대신 새 그림을 불러옵니다.
+const characterArt=role=>'assets/characters/'+characters[role]+'.svg?v=2'
 const characters={'간호사':'nurse','임상병리사':'lab','전공의':'resident'}
 function chooseRole(role){
  if(role==='전공의')return resMenu()

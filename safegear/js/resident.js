@@ -16,11 +16,11 @@ const residentCases=[
 const resScores=new Map()
 let resIndex,resAnswers
 function resMenu(){
- show('results','<section><b>SAFETY GEAR　 /　전공의</b><h2>미션을 선택하세요</h2>'+residentCases.map(([place,title],i)=>'<button class="mission" onclick="resStart('+i+')"><b>0'+(i+1)+'</b><span>'+title+'<small>'+place+'</small></span>'+(resScores.has(i)?resScores.get(i)+'점':'→')+'</button>').join('')+(resScores.size===3?'<h3>종합 점수　'+Math.round([...resScores.values()].reduce((a,b)=>a+b)/3)+' / 100</h3>':'')+'<button onclick="roles()">← 직종 선택</button></section>')
+ show('results','<section><b>SAFETY GEAR　 /　전공의</b><h2>미션을 선택하세요</h2>'+residentCases.map(([place,title],i)=>'<button class="mission" onclick="resStart('+i+')"><b>0'+(i+1)+'</b><span>'+title+'<small>'+place+'</small></span>'+(resScores.has(i)?resScores.get(i)+'점':'→')+'</button>').join('')+(resScores.size===3?'<h3>종합 점수　'+Math.round([...resScores.values()].reduce((a,b)=>a+b)/3)+' / 100</h3>':'')+(areaDone()?finishButtons({menu:false}):'<button onclick="roles()">← 직종 선택</button>')+'</section>')
 }
 function resStart(i){
  resIndex=i;resAnswers=[];const [place,title,desc,questions]=residentCases[i]
- show('play','<div class="brief"><b>전공의　 /　0'+(i+1)+'　 /　'+place+'</b><h2>'+title+'</h2>'+desc+'</div><div class="res-board"><aside><div id="doctor"><img alt="단발머리에 흰 랩가운을 입은 전공의" src="assets/characters/resident.svg"></div><div id="resState"></div></aside><div>'+questions.map(([q,options],j)=>'<fieldset><legend>'+(j+1)+'. '+q+'</legend>'+options.map((o,k)=>'<button aria-pressed="false" onclick="resPick(this,'+j+','+k+')">'+o+'</button>').join('')+'</fieldset>').join('')+'</div></div><footer><button onclick="resMenu()">미션 선택</button><button onclick="resStart(resIndex)">↺ 초기화</button><button id="resFinish" disabled class="primary" onclick="resResult()">점수 확인 →</button></footer>')
+ show('play','<div class="brief"><b>전공의　 /　0'+(i+1)+'　 /　'+place+'</b><h2>'+title+'</h2>'+desc+'</div><div class="res-board"><aside><div id="doctor"><img alt="단발머리에 흰 랩가운을 입은 전공의" src="'+characterArt('전공의')+'"></div><div id="resState"></div></aside><div>'+questions.map(([q,options],j)=>'<fieldset><legend>'+(j+1)+'. '+q+'</legend>'+options.map((o,k)=>'<button aria-pressed="false" onclick="resPick(this,'+j+','+k+')">'+o+'</button>').join('')+'</fieldset>').join('')+'</div></div><footer><button onclick="resMenu()">미션 선택</button><button onclick="resStart(resIndex)">↺ 초기화</button><button id="resFinish" disabled class="primary" onclick="resResult()">점수 확인 →</button></footer>')
  resUpdate()
 }
 function resPick(btn,j,k){
@@ -72,5 +72,5 @@ function resResult(){
  const score=Math.round(100*pass.filter(Boolean).length/qs.length)
  resScores.set(resIndex,score)
  missionDone('resident-'+resIndex)
- show('results','<section><b>전공의　 /　미션 결과</b><h2>'+title+'</h2><h3>안전 점수　'+score+' / 100</h3>'+qs.map(([q,opts,ok,why],j)=>'<p><b>'+(pass[j]?'✓ 적절':'△ 다시 확인')+' · '+q+'</b><br>내 선택　'+[].concat(resAnswers[j]).map(k=>opts[k]).join(' + ')+'<br>'+why+'</p>').join('')+'<div class="actions"><button onclick="resStart(resIndex)">다시 도전</button><button class="primary" onclick="resMenu()">미션 선택 →</button></div></section>')
+ show('results','<section><b>전공의　 /　미션 결과</b><h2>'+title+'</h2><h3>안전 점수　'+score+' / 100</h3>'+qs.map(([q,opts,ok,why],j)=>'<p><b>'+(pass[j]?'✓ 적절':'△ 다시 확인')+' · '+q+'</b><br>내 선택　'+[].concat(resAnswers[j]).map(k=>opts[k]).join(' + ')+'<br>'+why+'</p>').join('')+(areaDone()?finishButtons({retry:'resStart(resIndex)'}):'<div class="actions"><button onclick="resStart(resIndex)">다시 도전</button><button class="primary" onclick="resMenu()">미션 선택 →</button></div>')+'</section>')
 }
