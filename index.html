@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>예수병원 감염관리 교육</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1>예수병원 감염관리 교육</h1>
+    <p class="subtitle">게임과 퀴즈로 쉽고 재미있게 배워요</p>
+  </header>
+
+  <main>
+    <div id="game-list" class="cards"></div>
+  </main>
+
+  <footer class="bottom">
+    <p>예수병원 직원 교육용</p>
+  </footer>
+
+  <script>
+    /* =========================================================
+       ★ 게임 목록 (여기만 고치면 됩니다) ★
+
+       게임을 추가하는 방법:
+       1. 아래 GAMES 목록의 마지막 } 뒤에 쉼표(,)를 붙입니다.
+       2. 그 다음 줄에 아래 모양을 복사해서 붙여넣고 내용만 바꿉니다.
+
+          {
+            title: "게임 제목",
+            description: "한 줄 설명",
+            url: "https://jesushospital.github.io/저장소이름/"
+          }
+
+       - 아직 주소가 없는 게임은 url: "" 처럼 비워두면
+         자동으로 "준비 중"으로 표시됩니다.
+       - 글자는 꼭 큰따옴표(" ") 안에 써주세요.
+       ========================================================= */
+    const GAMES = [
+      {
+        title: "주사침 위험 행동 숨은그림찾기",
+        description: "그림 속에 숨어 있는 주사침 사고 위험 행동을 찾아보세요.",
+        url: "https://jesushospital.github.io/findhim/"
+      },
+      {
+        title: "혈액·체액 노출 예방 O/X 퀴즈",
+        description: "혈액·체액 노출 예방 수칙을 O/X 문제로 확인해보세요.",
+        url: ""
+      }
+    ];
+    /* ===================== 게임 목록 끝 ===================== */
+
+
+    // 아래는 목록을 화면에 카드로 그려주는 부분입니다. (고칠 필요 없음)
+    const list = document.getElementById("game-list");
+
+    GAMES.forEach(function (game) {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const title = document.createElement("h2");
+      title.textContent = game.title;
+
+      const desc = document.createElement("p");
+      desc.textContent = game.description;
+
+      card.appendChild(title);
+      card.appendChild(desc);
+
+      if (game.url) {
+        const link = document.createElement("a");
+        link.className = "btn";
+        link.href = game.url;
+        link.textContent = "바로가기";
+        card.appendChild(link);
+      } else {
+        const soon = document.createElement("span");
+        soon.className = "btn btn-soon";
+        soon.textContent = "준비 중";
+        card.appendChild(soon);
+      }
+
+      list.appendChild(card);
+    });
+  </script>
+</body>
+</html>
