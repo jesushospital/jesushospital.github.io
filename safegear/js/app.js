@@ -4,6 +4,7 @@ function show(page,html){
  document.body.className=page
  $('#status').textContent=m.validated?'검토 완료':'테스트용 교육 데이터 · 검토 전'
  main.innerHTML=html
+ notice()
  window.scrollTo(0,0)
 }
 function popup(content,action,label='닫기'){
@@ -11,13 +12,13 @@ function popup(content,action,label='닫기'){
  $('#accept').onclick=()=>{modal.close();action?.()}
  modal.showModal()
 }
-function help(){popup(`<b>HOW TO PLAY</b><h2>게임 방법</h2><ol><li>직종을 선택하고 업무 상황을 읽으세요.</li><li>미션에 표시된 감염코션이나 안전지침을 확인하세요.</li><li>전공의는 각 상황에서 답을 하나씩 선택하세요. 다른 직종은 장비를 누르거나 캐릭터 화면으로 끌어 놓으세요. 다시 누르면 해제됩니다.</li><li>미션 완료를 누르면 점수와 항목별 설명을 확인할 수 있습니다.</li></ol><p>${principle}</p>`)}
+function help(){popup(`<b>HOW TO PLAY</b><h2>게임 방법</h2><ol><li>직종을 선택하고 부서, 사번, 이름을 입력하세요.</li><li>업무 상황을 읽으세요.</li><li>미션에 표시된 감염코션이나 안전지침을 확인하세요.</li><li>전공의는 각 상황에서 답을 하나씩 선택하세요. 다른 직종은 장비를 누르거나 캐릭터 화면으로 끌어 놓으세요. 다시 누르면 해제됩니다.</li><li>미션 완료를 누르면 점수와 항목별 설명을 확인할 수 있습니다.</li></ol><p>${principle}</p>`)}
 function home(){show('home',`<div class="hero"><div class="art"><div class="ring"></div><img class="portrait" src="assets/characters/nurse.svg" alt="간호사">${['shield','glove','safeAngio','mask'].map(id=>'<span>'+icon(id)+'</span>').join('')}</div><section><b>SAFETY GEAR</b><h1>안전장비를<br><em>장착하라</em></h1><p>혈액·체액 노출 예방 프로젝트</p><div class="actions"><button class="primary" onclick="roles()">게임 시작 <strong>→</strong></button><button class="outline" onclick="help()">ⓘ　게임 방법</button></div></section></div>`)}
 $('#brand').onclick=home
 function roles(){
  const cards=Object.keys(characters).map(role=>{
   const count=role==='전공의'?residentCases.length:missions.filter(entry=>entry.role===role).length
-  return `<button data-role="${role}" ${count?'onclick="chooseRole(this.dataset.role)"':'disabled'}><div><img src="assets/characters/${characters[role]}.svg" alt=""></div><h3>${role}</h3>${count?count+'개 미션　→':'업데이트 예정'}</button>`
+  return `<button data-role="${role}" ${count?'onclick="infoForm(this.dataset.role)"':'disabled'}><div><img src="assets/characters/${characters[role]}.svg" alt=""></div><h3>${role}</h3>${count?count+'개 미션　→':'업데이트 예정'}</button>`
  })
  show('roles',`<b>SELECT ROLE</b><h2>직종을 선택하세요</h2><div class="cards">${cards.join('')}</div><button onclick="home()">← 시작 화면</button>`)
 }
@@ -65,6 +66,7 @@ function result(){
  const name=id=>equipment.find(e=>e.id===id)?.name||'전산 감염코션 확인'
  const names=ids=>ids.map(name).join(', ')||'없음'
  show('results',`<section><b>MISSION REPORT　 /　${m.title}</b><h2>${pass?m.message:'준비 미완료'}</h2><h3>안전 점수　${score} / ${scoring.total}</h3><p>${m.patient.name} · ${cautions[m.patient.status]}</p><p>전산 감염코션　${checks.length?'미확인':'확인 완료'}</p>${groups.slice(1,4).map((n,j)=>'<p>'+n+'　'+names(inventory().filter(e=>e.g===j+1&&selected.has(e.id)).map(e=>e.id))+'</p>').join('')}<div class="notice">필수 항목 누락　${[...checks,...missing].map(id=>[id,...(m.alternatives?.[id]||[])].map(name).join(' 또는 ')).join(', ')||'없음'}<br>부적절한 선택　${names(wrong)}</div><h3>항목별 교육 피드백</h3>${[...new Set([...m.checks,...missing,...selected])].map(id=>`<p><b>${name(id)} · ${!selected.has(id)?'누락':wrong.includes(id)?'부적절':m.allowed.includes(id)?'허용':m.extra.includes(id)?'불필요':'완료'}</b><br>${m.feedback[id]}</p>`).join('')}<div class="actions"><button class="primary" onclick="start(${i})">다시 도전하기</button><button onclick="roles()">직종 선택으로</button>${activeMissions[i+1]?'<button onclick="start('+(i+1)+')">다음 미션 →</button>':''}</div></section>`)
+ missionDone(m.id)
 }
 home()
 

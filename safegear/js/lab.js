@@ -58,6 +58,7 @@ function labResult(){
   return
  }
  records.set(m.id,r)
+ missionDone(m.id)
  const labels=ids=>ids.map(labName).join(', ')||'없음'
  const gaps=[...r.missing.map(labName),...r.gaps.map(c=>c.title)]
  const next=activeMissions.findIndex(a=>!records.has(a.id))

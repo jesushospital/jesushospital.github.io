@@ -71,5 +71,6 @@ function resResult(){
  const pass=qs.map((q,j)=>q[4]==='face'?q[2].every(k=>resAnswers[j]?.includes(k)):q[2].includes(resAnswers[j]))
  const score=Math.round(100*pass.filter(Boolean).length/qs.length)
  resScores.set(resIndex,score)
+ missionDone('resident-'+resIndex)
  show('results','<section><b>전공의　 /　미션 결과</b><h2>'+title+'</h2><h3>안전 점수　'+score+' / 100</h3>'+qs.map(([q,opts,ok,why],j)=>'<p><b>'+(pass[j]?'✓ 적절':'△ 다시 확인')+' · '+q+'</b><br>내 선택　'+[].concat(resAnswers[j]).map(k=>opts[k]).join(' + ')+'<br>'+why+'</p>').join('')+'<div class="actions"><button onclick="resStart(resIndex)">다시 도전</button><button class="primary" onclick="resMenu()">미션 선택 →</button></div></section>')
 }
