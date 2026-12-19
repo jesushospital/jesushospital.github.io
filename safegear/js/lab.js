@@ -63,13 +63,10 @@ function labResult(){
  const gaps=[...r.missing.map(labName),...r.gaps.map(c=>c.title)]
  const next=activeMissions.findIndex(a=>!records.has(a.id))
  show('results',`<section><b>MISSION 0${i+1}　 /　임상병리사</b><h2>${m.title}</h2><h3>안전 점수　${r.score} / 100</h3><p>${labPrinciple}</p><div class="notice">사전 확인　${!m.checks.length?'해당 없음':r.checks.length?'미확인':'완료'}<br>필수 누락　${gaps.join(', ')||'없음'}<br>부적절　${labels(r.wrong)}<br>불필요　${labels(r.extra)}</div>
- ${r.bulk?'<p>선택 근거 보완 · 5점 감점<br>'+r.review.choices[r.review.answer]+'</p>':''}${m.id==='L05'?'<p>기관 소독제 기준　'+localPolicy.product+' · 농도 '+localPolicy.concentration+' · 접촉 시간 '+localPolicy.contact+'</p>':''}
+ ${r.bulk?'<p>선택 근거 보완 · 5점 감점<br>'+r.review.choices[r.review.answer]+'</p>':''}
  ${m.note?'<p>'+m.note+'</p>':''}${m.combos.map(c=>'<p>'+c.title+' · '+(r.gaps.includes(c)?'보완 필요':'충족')+'<br>'+c.options.map(labels).join(' 또는 ')+'</p>').join('')}
  ${[...new Set([...m.checks,...r.required,...selected])].map(id=>`<p><b>${labName(id)} · ${!selected.has(id)?'누락':r.wrong.includes(id)?'부적절':r.extra.includes(id)?'불필요':r.required.includes(id)||m.checks.includes(id)?'완료':'허용'}</b><br>${m.feedback[id]}</p>`).join('')}
  ${areaDone()?(next<0?'<button class="mission" onclick="summary()"><span>종합 결과 보기</span>→</button>':'')+finishButtons({next:next<0?'':`start(${next})`,retry:`start(${i})`}):`<div class="actions"><button class="primary" onclick="${next<0?'summary()':'start('+next+')'}">${next<0?'종합 결과':'다음 미션'}</button><button onclick="start(${i})">다시 도전하기</button>${buttons}</div>`}</section>`)
-}
-function guide(){
- popup('<b>검사실 안전지침 · 모의 문서</b><h2>원심분리기 사고</h2><p>즉시 열지 마세요. 접근을 제한하고 담당자에게 보고하세요. 실제 대응은 병원 내부 지침을 따릅니다.</p><p>개방 시점　'+localPolicy.opening+'<br>호흡기 보호구　'+localPolicy.respiratory+'<br>사고 대응 절차　'+localPolicy.response+'</p>',()=>{selected.add('guide');render()},'확인 완료')
 }
 function summary(){
  const rows=activeMissions.map(a=>({...a,r:records.get(a.id)}))
@@ -77,7 +74,7 @@ function summary(){
  const equipmentMisses=rows.reduce((count,{r})=>count+r.missing.filter(id=>equipment.find(e=>e.id===id).g!==5).length+r.gaps.length,0)
  const gaps=rows.flatMap(({r})=>[...r.missing.map(labName),...r.gaps.map(c=>c.title)])
  const review=[...new Set([...gaps,...rows.filter(a=>a.r.bulk).map(a=>a.r.review.question),...rows.flatMap(({r})=>[...r.wrong,...r.extra,...r.checks].map(labName))])]
- show('results',`<section><b><span style="display:inline-block;padding:9px 16px;border-radius:30px;background:#463a20;color:#ffe291">◆　임상병리사 Safety Gear Master</span></b><h2>전체 안전 점수　${mean(rows)}점</h2><p>5개 미션 참여 완료 배지입니다. 실제 업무 역량을 인증하지 않습니다.</p>
+ show('results',`<section><b><span style="display:inline-block;padding:9px 16px;border-radius:30px;background:#463a20;color:#ffe291">◆　임상병리사 Safety Gear Master</span></b><h2>전체 안전 점수　${mean(rows)}점</h2><p>3개 미션 참여 완료 배지입니다. 실제 업무 역량을 인증하지 않습니다.</p>
  ${rows.map(({title,r},i)=>`<button class="mission" onclick="start(${i})"><span>0${i+1}　${title}<small>사전 확인 · ${!rows[i].checks.length?'해당 없음':r.checks.length?'미확인':'완료'}</small></span>${r.score}점</button>`).join('')}
  <div class="notice">필수 장비 누락　${equipmentMisses}회<br>보완 항목　${review.join(', ')||'없음'}</div>
  <h3>영역별 연습 점수</h3>${[...new Set(rows.map(a=>a.skill))].map(skill=>'<p>'+skill+'　'+mean(rows.filter(a=>a.skill===skill))+'점</p>').join('')}
