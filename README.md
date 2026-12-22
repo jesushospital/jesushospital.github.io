@@ -27,6 +27,8 @@
    이 폴더에서 터미널에 `python -m http.server 8000` 을 입력하고
    브라우저에서 http://localhost:8000/ 과 http://localhost:8000/폴더이름/ 을 엽니다.
    (끝낼 때는 터미널에서 Ctrl + C)
+   ※ 이 방법으로 `oxquiz`를 열면 영상 되감기(장면 다시 보기)가 처음으로 돌아갑니다. 실제 주소에서는 정상입니다.
+     O/X 퀴즈는 `01_blood-exposure-ox-quiz` 폴더에서 `npm run dev`로 확인하세요.
 
 7. **올리기**
    커밋한 뒤 `git push` 하면 1~2분 뒤 실제 주소에 반영됩니다.
@@ -36,5 +38,6 @@
 | 폴더 | 게임 | 원본 |
 |---|---|---|
 | `safegear/` | SAFE GEAR | `C:\dev\hospital\03_safe-gear` |
+| `oxquiz/` | 혈액·체액 노출 예방 O/X 퀴즈 | `C:\dev\hospital\01_blood-exposure-ox-quiz` |
 
 ※ FIND HIM 게임은 따로 저장소(jesushospital/findhim)에 있습니다.
