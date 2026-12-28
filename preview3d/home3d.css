@@ -3,6 +3,7 @@
   color-scheme: only light;
   --mint: #17756b;        /* 무대 바탕 */
   --mint-deep: #0f5a52;   /* 바탕 가장자리 */
+  --key: #2b8a7f;         /* 위쪽 버튼 */
   --mint-glow: #2a9d8f;   /* 조명이 닿는 곳 (원래 홈페이지의 청록색) */
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -19,13 +20,41 @@ header, main, footer { position: relative; width: 100%; max-width: 1640px; margi
 header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-top: clamp(18px, 3.6vh, 40px); }
 h1 { margin: 0; font-weight: 800; font-size: clamp(1.75rem, 4vw, 3.25rem); line-height: 1.12; letter-spacing: -.03em; }
 header p { margin: .4rem 0 0; font-size: clamp(1rem, 1.6vw, 1.25rem); }
-button {
-  flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .6);
-  background: none; color: #fff; font: inherit; font-weight: 600; font-size: 1rem; white-space: nowrap; cursor: pointer;
-}
-button:hover { background: rgba(255, 255, 255, .14); }
+nav { display: flex; gap: 12px; flex: none; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+nav button { min-width: 48px; height: 48px; padding: 0 16px; border-radius: 12px; background: var(--key); box-shadow: 0 3px 0 rgba(4, 48, 43, .38), inset 0 1px 0 rgba(255, 255, 255, .2); font-weight: 700; white-space: nowrap; }
+nav button:hover { filter: brightness(1.14); }
+nav button:active { transform: translateY(2px); }
+#gear { padding: 0; display: grid; place-items: center; }
+#gear svg { width: 28px; height: 28px; }
 :focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 [hidden] { display: none !important; }
+
+/* 설정 창 */
+dialog { width: min(500px, calc(100vw - 28px)); margin: clamp(14px, 3vh, 32px) max(14px, calc((100vw - 1640px) / 2 + 40px)) auto auto; padding: 14px; border: 0; border-radius: 20px; background: #fff; color: #12302c; box-shadow: 0 18px 50px rgba(2, 38, 34, .45); }
+dialog::backdrop { background: rgba(4, 45, 40, .35); }
+dialog h2 { margin: 8px 70px 0 10px; font-size: 1.5rem; line-height: 1.3; font-weight: 800; letter-spacing: -.02em; }
+dialog p { margin: 10px 10px 12px; }
+#close { position: absolute; top: 12px; right: 12px; width: 56px; height: 56px; border-radius: 14px; background: var(--mint); color: #fff; display: grid; place-items: center; }
+#close svg { width: 30px; }
+dialog section { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; margin-top: 10px; padding: 10px 14px 12px; border-radius: 14px; background: #e8f6f3; border: 2px solid #c3e4dc; }
+dialog h3 { margin: 0; font-size: 1.3125rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+dialog h3 i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #12302c; color: #fff; font: inherit; font-size: 1.0625rem; display: grid; place-items: center; }
+dialog section p { grid-column: 1 / -1; margin: 0; }
+#why { margin: 12px 10px 4px; font-weight: 700; } #why:empty { display: none; }
+[role=switch] { position: relative; width: 100px; height: 44px; padding: 0 14px 0 40px; border-radius: 22px; border: 3px solid #6d8580; background: #fff; color: #12302c; font-weight: 700; text-align: center; }
+[role=switch]::before { content: ""; position: absolute; left: 4px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #6d8580; transition: left .18s; }
+[role=switch][aria-checked=true] { padding: 0 40px 0 14px; background: var(--mint); border-color: var(--mint); color: #fff; }
+[role=switch][aria-checked=true]::before { left: 62px; background: #fff; }
+dialog :focus-visible { outline-color: #0b3f39; outline-offset: 2px; }
+
+/* 조명 끄기: 밝고 단순한 화면 */
+.nolamp { --key: #2b8a7f; background: #a5dfd2; color: #08403a; }
+.nolamp nav button { color: #fff; }
+.nolamp .pic { background: none; }
+.nolamp :focus-visible { outline-color: #08403a; }
+.nolamp a.game:hover h2, .nolamp a.game:active h2 { color: #0b6b60; }
+.nolamp .tag { box-shadow: inset 0 0 0 2px #08403a; }
 
 /* 게임 자리: 넓은 화면은 옆으로 세 개, 휴대폰은 한 줄에 하나씩 */
 main { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px clamp(8px, 2vw, 32px); }
@@ -59,10 +88,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .game h2 { grid-area: 2 / 2; margin: 0; font-size: 1.25rem; }
   .game p { grid-area: 3 / 2; font-size: 1rem; line-height: 1.42; margin: 5px 0 0; text-wrap: wrap; }
   .tag { margin-inline: 0; }
-  header { padding-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
-  header div { display: contents; }
-  h1 { grid-column: 1 / -1; font-size: clamp(1.5rem, 8.2vw, 2.25rem); white-space: nowrap; }
-  header p { margin: 0; }
-  button { padding: 0 12px; font-size: .9375rem; }
+  header { padding-top: 18px; gap: 10px; }
+  h1 { font-size: clamp(1.4rem, 7.6vw, 2.25rem); white-space: nowrap; }
+  #full { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

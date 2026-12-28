@@ -17,12 +17,32 @@
       <h1>예수병원 감염관리 교육</h1>
       <p>게임과 퀴즈로 쉽고 재미있게 배워요</p>
     </div>
-    <button id="mode" type="button" hidden></button>
+    <nav aria-label="화면">
+      <button id="full" type="button" hidden>전체 화면</button>
+      <button id="gear" type="button" aria-label="화면 설정" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M9.9 4.4L10.1 1.2L13.9 1.2L14.1 4.4L15.9 5.1L18.4 3.0L21.0 5.6L18.9 8.1L19.6 9.9L22.8 10.1L22.8 13.9L19.6 14.1L18.9 15.9L21.0 18.4L18.4 21.0L15.9 18.9L14.1 19.6L13.9 22.8L10.1 22.8L9.9 19.6L8.1 18.9L5.6 21.0L3.0 18.4L5.1 15.9L4.4 14.1L1.2 13.9L1.2 10.1L4.4 9.9L5.1 8.1L3.0 5.6L5.6 3.0L8.1 5.1ZM12 8.3a3.7 3.7 0 1 0 0 7.4a3.7 3.7 0 1 0 0-7.4Z"/></svg></button>
+    </nav>
   </header>
 
   <main id="game-list"></main>
 
   <footer><span>예수병원 직원 교육용</span><span id="note" role="status"></span></footer>
+
+  <dialog id="settings" aria-labelledby="set-title">
+    <h2 id="set-title">화면 설정</h2>
+    <button id="close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <p>화면이 느리면 1번을 켜 보세요.</p>
+    <section>
+      <h3 id="t-mode"><i>1</i>가볍게 보기</h3>
+      <button id="mode" type="button" role="switch" aria-labelledby="t-mode" aria-describedby="d-mode"></button>
+      <p id="d-mode">움직임을 멈추고 그림으로 보여요.</p>
+    </section>
+    <section>
+      <h3 id="t-lamp"><i>2</i>조명 끄기</h3>
+      <button id="lamp" type="button" role="switch" aria-labelledby="t-lamp" aria-describedby="d-lamp"></button>
+      <p id="d-lamp">빛줄기를 없애요. 밝고 단순해져요.</p>
+    </section>
+    <p id="why" role="status"></p>
+  </dialog>
 
   <script>
     /* =========================================================

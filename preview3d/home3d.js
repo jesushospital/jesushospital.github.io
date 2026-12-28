@@ -3,9 +3,9 @@
 //    3D를 못 쓰거나 느리면 같은 모습의 그림(img 폴더)이 그대로 남습니다.
 
 const $ = s => document.querySelector(s);
-const list = $('#game-list'), modeBtn = $('#mode'), note = $('#note');
+const list = $('#game-list'), modeBtn = $('#mode'), lampBtn = $('#lamp'), note = $('#note');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const saved = { get() { try { return localStorage.getItem('home3d-mode'); } catch { return null; } }, set(v) { try { localStorage.setItem('home3d-mode', v); } catch {} } };
+const saved = { get(k = 'mode') { try { return localStorage.getItem('home3d-' + k); } catch { return null; } }, set(v, k = 'mode') { try { localStorage.setItem('home3d-' + k, v); } catch {} } };
 
 // ───── 게임 카드 ─────
 const tidy = s => s.replace(/·/g, '\u2060·\u2060'); // '혈액·체액'이 줄 끝에서 갈라지지 않게
@@ -23,23 +23,41 @@ const cards = GAMES.map(g => {
 });
 
 // ───── 3D 켜고 끄기 ─────
-let stage = null;
-const setButton = on => { modeBtn.hidden = false; modeBtn.textContent = on ? '가볍게 보기' : '3D로 보기'; };
+let stage = null, asked = 0;
+const flip = (b, on) => { b.setAttribute('aria-checked', on); b.textContent = on ? '켜짐' : '꺼짐'; };
+const say = t => { note.textContent = t; $('#why').textContent = t; };
 const loadThree = () => window.THREE ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'three.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
 
 async function turnOn(forced) {
+  const me = ++asked; flip(modeBtn, false); say('');
   try {
-    await loadThree();
+    await loadThree(); if (me !== asked) return; // 기다리는 사이에 다시 껐으면 그만둡니다
     stage = makeStage(forced);
-    document.body.classList.add('on3d'); setButton(true); note.textContent = '';
+    document.body.classList.add('on3d');
   } catch { turnOff(forced ? '이 기기에서는 3D를 켤 수 없어 그림으로 보여 드려요.' : ''); }
 }
 function turnOff(why = '') {
-  stage?.stop(); stage = null;
-  document.body.classList.remove('on3d'); setButton(false); note.textContent = why;
+  asked++; stage?.stop(); stage = null;
+  document.body.classList.remove('on3d'); flip(modeBtn, true); say(why);
 }
-modeBtn.onclick = () => { if (stage) { saved.set('lite'); turnOff(); } else { saved.set('3d'); turnOn(true); } };
-if (saved.get() === 'lite') setButton(false); else turnOn(saved.get() === '3d');
+modeBtn.onclick = () => { if (modeBtn.getAttribute('aria-checked') === 'false') { saved.set('lite'); turnOff(); } else { saved.set('3d'); turnOn(true); } };
+
+// ───── 조명 끄기 ─────
+let dark = saved.get('lamp') === 'off'; // 조명을 껐는지
+const setLamp = () => { document.body.classList.toggle('nolamp', dark); flip(lampBtn, dark); stage?.lamp(); };
+lampBtn.onclick = () => { dark = !dark; saved.set(dark ? 'off' : 'on', 'lamp'); setLamp(); };
+setLamp();
+
+// ───── 설정 창과 전체 화면 ─────
+const box = $('#settings'), full = $('#full');
+$('#gear').onclick = () => box.showModal();
+$('#close').onclick = () => box.close();
+box.onclick = e => { const r = box.getBoundingClientRect(); if (e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) box.close(); }; // 창 바깥을 누르면 닫기
+full.hidden = !document.fullscreenEnabled;
+full.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { full.hidden = true; });
+document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? '전체 화면 끝내기' : '전체 화면'; });
+
+if (saved.get() === 'lite') flip(modeBtn, true); else turnOn(saved.get() === '3d');
 
 // ───── 3D 무대 ─────
 function makeStage(forced) {
@@ -216,7 +234,8 @@ function makeStage(forced) {
   addEventListener('pointermove', stirred, { passive: true }); addEventListener('scroll', stirred, { passive: true }); document.addEventListener('visibilitychange', shown);
   canvas.addEventListener('webglcontextlost', () => dead || turnOff('가벼운 화면으로 바꿨어요.'));
   layout(); pose(0); R.render(scene, cam); resized.observe(document.body); wakeUp(20000);
-  return { R, scene, cam, actors, pose, layout, stop() {
+  const lamp = () => { actors.forEach(a => { a.beam.visible = a.ring.visible = !dark; }); wakeUp(1500); }; lamp();
+  return { lamp, R, scene, cam, actors, pose, layout, stop() {
     dead = true; resized.disconnect(); removeEventListener('pointermove', stirred); removeEventListener('scroll', stirred); document.removeEventListener('visibilitychange', shown);
     cards.forEach(c => ['onpointerenter', 'onpointerleave', 'onpointerdown', 'onfocus', 'onblur'].forEach(k => c.el[k] = null)); R.dispose(); R.forceContextLoss();
   } };
