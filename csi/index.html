@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>감염관리 CSI - 인슐린 펜에 남겨진 단서</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 게임 화면은 모두 이 안에 그려집니다. -->
+  <div id="app">
+    <p class="boot-message">감염관리 CSI 준비 중...</p>
+  </div>
+
+  <!--
+    순서가 중요합니다.
+    1) 데이터  2) 소리, 화면 도구(game.js)  3) 무대, 대화, 조사  4) 시작 파일(app.js)
+    module 방식이 아닌 일반 script라서 파일을 더블클릭해도 열립니다.
+  -->
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/case001.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/investigation.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

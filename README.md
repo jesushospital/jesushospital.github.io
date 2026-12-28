@@ -39,5 +39,6 @@
 |---|---|---|
 | `safegear/` | SAFE GEAR | `C:\dev\hospital\03_safe-gear` |
 | `oxquiz/` | 혈액·체액 노출 예방 O/X 퀴즈 | `C:\dev\hospital\01_blood-exposure-ox-quiz` |
+| `csi/` | 감염관리 CSI | `C:\dev\hospital\04_cis-quiz` |
 
 ※ FIND HIM 게임은 따로 저장소(jesushospital/findhim)에 있습니다.
