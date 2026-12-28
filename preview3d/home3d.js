@@ -110,6 +110,11 @@ function makeStage(forced) {
   const shell = (r, a, t0, t1, m, back = false) => mesh(new T.SphereGeometry(r, 48, 28, (back ? -Math.PI / 2 : Math.PI / 2) - a, a * 2, t0, t1 - t0), m);
   const onHead = (r, u, v) => [Math.sin(u) * Math.sin(v) * r, Math.cos(v) * r, Math.cos(u) * Math.sin(v) * r];
 
+  const text = (s, size) => { // 물건에 붙이는 글자
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.font = '800 210px "Pretendard Variable", "Malgun Gothic", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#0d4a43'; x.fillText(s, 128, 138);
+    const m = new T.CanvasTexture(c); m.colorSpace = T.SRGBColorSpace; return new T.Mesh(new T.PlaneGeometry(size, size), new T.MeshBasicMaterial({ map: m, transparent: true }));
+  };
+
   const HEAD = 1.2, HR = .42;
   const face = (M, skin) => G(sph(HR, skin), [-1, 1].map(s => put(sph(.075, skin, .6, 1, 1), s * HR * .99, -.02, 0)), [-1, 1].map(s => put(sph(.042, M.navy, 1, 1.25, .6), ...onHead(HR * 1.0, s * .36, 1.44))));
   const torso = m => { const o = lathe([[0, 0], [.52, 0], [.56, .06], [.55, .3], [.47, .56], [.3, .74], [.14, .84], [0, .86]], m); o.scale.z = .74; return o; };
@@ -166,11 +171,28 @@ function makeStage(forced) {
         hands.forEach((h, i) => { h.position.y = .98 + e * .3; h.rotation.z = (i ? -1 : 1) * (.06 + Math.sin(t * 2) * .05); });
       } };
     },
+    // 감염관리 CSI: 투약 카트와 인슐린 펜, 핏자국 옆에 놓인 증거 번호표
+    csi(M) {
+      const drawer = (y, h) => put(G(box(.86, h, .06, M.mint, .04), put(rot(cap(.022, .3, M.steel), 0, 0, Math.PI / 2), 0, 0, .06)), 0, y, .33);
+      const drawers = [drawer(.96, .2), drawer(.7, .24), drawer(.4, .28)]; drawers[1].add(put(box(.78, .16, .5, M.white, .03), 0, -.02, -.27));
+      const cart = G(put(box(1, .98, .62, M.white, .07), 0, .68), drawers, put(box(1.1, .07, .72, M.teal, .03), 0, 1.2), put(rot(tube([[-.24, 0, 0], [-.24, 0, .16], [.24, 0, .16], [.24, 0, 0]], .025, M.steel), 0, -Math.PI / 2), -.52, 1.02),
+        put(cyl(.13, .11, .24, M.coral), -.3, 1.35, 0), put(cyl(.14, .14, .05, M.white), -.3, 1.49, 0), put(box(.34, .13, .26, M.yellow, .03), .16, 1.3, 0),
+        [-1, 1].flatMap(x => [-1, 1].map(z => put(rot(cyl(.09, .09, .07, M.navy), 0, 0, Math.PI / 2), x * .4, .09, z * .22))));
+      put(cart, -.42, 0, -.3); cart.rotation.y = .3;
+      const pen = G(cyl(.13, .13, .72, M.blue), put(cyl(.132, .132, .1, M.white), 0, .2), put(box(.12, .2, .05, M.white, .02), 0, -.06, .12), put(cyl(.1, .1, .2, M.yellow), 0, .47), put(cyl(.115, .115, .05, M.yellow), 0, .58),
+        put(cyl(.105, .105, .36, M.white), 0, -.54), put(cyl(.108, .108, .16, M.red), 0, -.56), put(cyl(.05, .08, .1, M.steel), 0, -.76), put(cyl(.012, .012, .24, M.steel), 0, -.92));
+      const spot = (x, z, r) => put(sph(r, M.red, 1.25, .14, 1), x, .012, z);
+      const sign = (n, x, z, r) => { const g = G(put(rot(box(.34, .4, .03, M.yellow, .03), -.3), 0, .2, .06), put(rot(box(.34, .4, .03, M.yellow, .03), .3), 0, .2, -.06), put(rot(text(n, .32), -.3), 0, .2, .082)); g.rotation.y = r; return put(g, x, 0, z); };
+      const signs = [sign('1', -.42, .72, .15), sign('2', .98, .12, -.3)];
+      return { o: G(cart, pen, signs, spot(.3, .72, .15), spot(.54, .84, .06), spot(.1, .9, .045)), move(t) {
+        pen.position.set(.44, 1.13 + Math.sin(t * 1.6) * .06, .42); pen.rotation.set(0, t * .5, -.42 + Math.sin(t * .9) * .06, 'ZXY');
+        drawers[1].position.z = .33 + (1 - Math.cos(t * .9)) * .11;
+        signs.forEach((s, i) => { s.position.y = Math.max(0, Math.sin(t * 1.3 + i * 3) - .8) * .5; });
+      } };
+    },
     // 새 게임을 추가했을 때 쓰는 기본 물건
     box(M) {
-      const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.font = '800 210px "Pretendard Variable", "Malgun Gothic", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#0d4a43'; x.fillText('?', 128, 138);
-      const m = new T.CanvasTexture(c); m.colorSpace = T.SRGBColorSpace; const q = new T.Mesh(new T.PlaneGeometry(.9, .9), new T.MeshBasicMaterial({ map: m, transparent: true }));
-      const cube = put(G(box(1.15, 1.15, 1.15, M.yellow, .14), put(q, 0, 0, .58)), 0, .72, 0);
+      const cube = put(G(box(1.15, 1.15, 1.15, M.yellow, .14), put(text('?', .9), 0, 0, .58)), 0, .72, 0);
       return { o: G(cube), move(t) { cube.position.y = .76 + Math.sin(t * 1.6) * .09; cube.rotation.z = Math.sin(t * 1.1) * .06; } };
     },
   };
@@ -183,7 +205,7 @@ function makeStage(forced) {
 
   const M = palette(), POD = 1.3;
   const actors = cards.map((c, i) => {
-    const model = (MODELS[c.g.model] || MODELS.box)(M), h = [.42, .62, .42][i % 3], turn = G(model.o); turn.position.y = h;
+    const model = (MODELS[c.g.model] || MODELS.box)(M), h = [.42, .62][i % 2], turn = G(model.o); turn.position.y = h;
     const beam = new T.Mesh(new T.PlaneGeometry(3.9, 4.4), glowMat(beamTex, .3)), ring = new T.Mesh(new T.TorusGeometry(POD, .026, 8, 96), glowMat(null, 1));
     put(beam, 0, h + 1.85, -1.4); rot(put(ring, 0, h - .02, 0), Math.PI / 2);
     const floor = rot(new T.Mesh(new T.CircleGeometry(2.6, 48), new T.ShadowMaterial({ opacity: .3, color: '#032b27' })), -Math.PI / 2); floor.receiveShadow = true;

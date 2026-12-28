@@ -21,7 +21,8 @@
    환자·직원 실제 정보, 비밀번호, 키가 없는지 확인합니다. 예시는 "가상환자 A"처럼 지어낸 것만 씁니다.
 
 5. **홈페이지 카드 추가하기**
-   `index.html`의 `GAMES` 목록에 title, description, url을 추가합니다.
+   `index.html`의 `GAMES` 목록에 title, description, url, model을 추가합니다.
+   model은 받침대에 올릴 3D 물건입니다. 새 게임은 `"box"`(물음표 상자)로 두면 됩니다.
 
 6. **내 컴퓨터에서 확인하기**
    이 폴더에서 터미널에 `python -m http.server 8000` 을 입력하고
@@ -42,3 +43,9 @@
 | `csi/` | 감염관리 CSI | `C:\dev\hospital\04_cis-quiz` |
 
 ※ FIND HIM 게임은 따로 저장소(jesushospital/findhim)에 있습니다.
+
+## 3D 첫 화면
+
+- `index.html`: 게임 목록과 글자, `home3d.css`: 색과 배치, `home3d.js`: 3D 물건
+- `img/`: 느린 컴퓨터에서 3D 대신 보여 주는 그림, `three.min.js`: 3D를 그리는 도구(고치지 않음)
+- **예전 홈페이지로 되돌리기:** `_old-home` 안의 `index.html`과 `style.css`를 이 폴더에 덮어쓰고 커밋, push 합니다.
