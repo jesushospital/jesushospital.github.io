@@ -17,8 +17,8 @@ const cards = GAMES.map(g => {
   const img = document.createElement('img'); img.alt = ''; img.src = 'img/' + (g.model || 'box') + '.webp'; pic.append(img);
   const h = document.createElement('h2'); h.textContent = tidy(g.title);
   const p = document.createElement('p'); p.textContent = tidy(g.description);
-  const b = document.createElement('span'); b.className = 'btn'; b.textContent = g.url ? '바로가기' : '준비 중';
-  el.append(pic, h, p, b); list.append(el);
+  el.append(pic, h, p); list.append(el); // 카드 전체(3D 물건, 제목, 설명)가 게임으로 가는 링크입니다
+  if (!g.url) { const b = document.createElement('span'); b.className = 'tag'; b.textContent = '준비 중'; p.append(b); }
   return { g, el, pic };
 });
 
